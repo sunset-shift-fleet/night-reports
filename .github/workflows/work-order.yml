@@ -1,0 +1,22 @@
+name: Work order
+
+# Shows what a night would do with a public repository, on the run's summary page.
+on:
+  workflow_dispatch:
+    inputs:
+      repository:
+        description: A public GitHub repository, as owner/name
+        required: true
+        default: sunset-shift-fleet/common-kafka
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: Prashant-thakur77/sunset-shift@main
+        with:
+          repository: ${{ inputs.repository }}
